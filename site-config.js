@@ -9,9 +9,9 @@
 window.SITE_CONFIG = {
   // اسم الاستوديو / مشروعك (يظهر في الشعار والعنوان والفوتر)
   brand: {
-    ar: "رَسم ويب",
-    en: "RASM Web",
-    mark: "RW",
+    ar: "عبد الرحمان ويب",
+    en: "Abderrahmane Web",
+    mark: "AW",
     tagline: {
       ar: "استوديو تصميم مواقع سريعة وحديثة",
       en: "Modern & Fast Static Web Studio"
@@ -20,14 +20,14 @@ window.SITE_CONFIG = {
 
   // رقم الواتساب بالصيغة الدولية بدون علامة + أو مسافات
   // مثال لمصر: "201012345678" | السعودية: "966501234567" | الإمارات: "971501234567"
-  whatsappNumber: "201000000000",
+  whatsappNumber: "213795723574",
 
   // بريدك الإلكتروني (اتركه فارغاً "" لإخفائه)
-  email: "hello@example.com",
+  email: "ferroudjabderrahmane0@gmail.com",
 
   // روابط التواصل الاجتماعي (اترك أي رابط فارغاً "" ليتم إخفاؤه تلقائياً)
   socials: {
-    github: "",
+    github: "https://github.com/ferroudjabderrahmane0-beep",
     instagram: "",
     x: "",
     telegram: ""
