@@ -881,6 +881,41 @@ html[dir="ltr"] .browser-frame {
   gap: 1.5rem;
 }
 
+.projects-grid.is-empty {
+  grid-template-columns: 1fr;
+}
+
+.empty-work-card {
+  max-width: 640px;
+  width: 100%;
+  margin-inline: auto;
+  background: linear-gradient(155deg, var(--accent-soft), rgba(56, 189, 248, 0.05));
+  border: 1.5px dashed rgba(16, 185, 129, 0.42);
+  border-radius: var(--r-lg);
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.empty-work-card h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.empty-work-card p {
+  color: var(--text-muted);
+  max-width: 460px;
+  font-size: 0.98rem;
+}
+
+.filter-bar[hidden] {
+  display: none;
+}
+
 .project-card {
   background: var(--surface-solid);
   border: 1px solid var(--border);
