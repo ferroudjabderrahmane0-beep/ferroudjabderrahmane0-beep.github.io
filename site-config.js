@@ -9,9 +9,9 @@
 window.SITE_CONFIG = {
   // اسم الاستوديو / مشروعك (يظهر في الشعار والعنوان والفوتر)
   brand: {
-    ar: "عبد الرحمان ويب",
-    en: "Abderrahmane Web",
-    mark: "AW",
+    ar: "بِكسل ديزاين",
+    en: "Pixel DZ",
+    mark: "PD",
     tagline: {
       ar: "استوديو تصميم مواقع سريعة وحديثة",
       en: "Modern & Fast Static Web Studio"
