@@ -50,6 +50,9 @@
       customSlotTitle: "لديك فكرة موقع أخرى؟",
       customSlotDesc: "نبني لك أي تصميم خاص يناسب مشروعك — أرسل فكرتك على واتساب وسنجهز لك الخطة والسعر.",
       customSlotCta: "ناقش فكرتك الآن",
+      emptyWorkTitle: "قريباً... أعمالنا الحقيقية هنا",
+      emptyWorkDesc: "نُجهّز حالياً مجموعة من القوالب والمواقع الاحترافية لعرضها قريباً. ويمكنك من الآن طلب موقعك المخصّص مباشرة عبر واتساب!",
+      emptyWorkCta: "اطلب موقعك الآن",
       servicesEyebrow: "الباقات والأسعار",
       servicesTitle: "خيارات واضحة تناسب كل ميزانية",
       servicesDesc: "دفعة واحدة بدون رسوم شهرية إجبارية. يمكنك طلب أي باقة مباشرة عبر واتساب وتخصيص التفاصيل حسب مشروعك.",
@@ -125,6 +128,9 @@
       customSlotTitle: "Have a different website in mind?",
       customSlotDesc: "We design custom sites for any niche — send your idea on WhatsApp for a quick plan and quote.",
       customSlotCta: "Discuss Your Idea",
+      emptyWorkTitle: "Real projects coming soon",
+      emptyWorkDesc: "We are currently preparing fresh templates and websites to showcase here. You can still order your custom website directly on WhatsApp today!",
+      emptyWorkCta: "Order Your Website",
       servicesEyebrow: "Packages & Pricing",
       servicesTitle: "Clear options for every budget",
       servicesDesc: "One-time pricing with zero forced monthly fees. Order any package directly on WhatsApp and customize the scope.",
@@ -401,6 +407,12 @@
   function renderFilters() {
     const bar = document.getElementById("filterBar");
     if (!bar) return;
+    if (projects.length === 0) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    bar.hidden = false;
     bar.innerHTML = getFilters()
       .map(
         (f) => `
@@ -424,6 +436,22 @@
     if (!grid) return;
     const dict = UI[state.lang];
     const brandName = getBrandName();
+
+    if (projects.length === 0) {
+      const emptyWa = buildWhatsappUrl(dict.waGeneral(brandName));
+      grid.classList.add("is-empty");
+      grid.innerHTML = `
+        <article class="empty-work-card">
+          <div class="custom-slot-icon">${ICONS.plus}</div>
+          <h3>${escapeHtml(dict.emptyWorkTitle)}</h3>
+          <p>${escapeHtml(dict.emptyWorkDesc)}</p>
+          <a href="${emptyWa}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">${escapeHtml(dict.emptyWorkCta)}</a>
+        </article>
+      `;
+      return;
+    }
+
+    grid.classList.remove("is-empty");
 
     const filtered = projects.filter((p) => {
       if (state.filter === "all") return true;
